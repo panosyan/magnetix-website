@@ -1762,7 +1762,7 @@
   "stock": 13,
   "sold": false,
   "sheet": "6005",
-  "hidden": false,
+  "hidden": true,
   "photos": [
    "front.jpg"
   ],
