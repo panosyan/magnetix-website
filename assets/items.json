@@ -1762,9 +1762,14 @@
   "stock": 13,
   "sold": false,
   "sheet": "6005",
-  "hidden": true,
+  "hidden": false,
   "photos": [
-   "front.jpg"
+   "semi.jpg",
+   "front.jpg",
+   "side.jpg",
+   "int-semi.jpg",
+   "int-front.jpg",
+   "int-side.jpg"
   ],
   "badges": [
    "new"
