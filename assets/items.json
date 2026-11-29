@@ -1735,6 +1735,26 @@
   "old_price": null
  },
  {
+  "folder": "1047A 30000",
+  "name": "1047A",
+  "slug": "1047a",
+  "price": 30000,
+  "stock": 0,
+  "sold": true,
+  "sheet": "1047A",
+  "hidden": false,
+  "photos": [
+   "semi.jpg",
+   "front.jpg",
+   "side.jpg",
+   "int-semi.jpg",
+   "int-front.jpg",
+   "int-side.jpg"
+  ],
+  "badges": [],
+  "old_price": null
+ },
+ {
   "folder": "6005 27000",
   "name": "6005",
   "slug": "6005",
@@ -1742,7 +1762,7 @@
   "stock": 13,
   "sold": false,
   "sheet": "6005",
-  "hidden": false,
+  "hidden": true,
   "photos": [
    "semi.jpg",
    "front.jpg",
