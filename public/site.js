@@ -33,3 +33,12 @@
   [q,col,sort,inst].forEach(function(x){x.addEventListener('input',apply);x.addEventListener('change',apply)});
   apply();
 })();
+// Meta Pixel: count WhatsApp / call / Instagram / email clicks as "Contact"
+(function(){
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href]');if(!a||!window.fbq)return;
+    var h=a.getAttribute('href'),m=/wa\.me/.test(h)?'whatsapp':/^tel:/.test(h)?'call':/instagram\.com/.test(h)?'instagram':/^mailto:/.test(h)?'email':/facebook\.com/.test(h)?'facebook':'';
+    if(!m)return;var p={method:m},s=document.body.getAttribute('data-chair');if(s)p.content_ids=[s];
+    fbq('track','Contact',p);
+  },true);
+})();

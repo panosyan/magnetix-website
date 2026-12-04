@@ -14,6 +14,8 @@ OUT = os.path.join(ROOT, 'public')
 SITE = os.environ.get('SITE_URL', 'https://magnetix.am').rstrip('/')
 PHONE = '+374 99 503009'
 PHONE_RAW = '37499503009'
+# Meta Pixel (Events Manager dataset "Magnetix website"); empty = no tracking code on the site
+META_PIXEL_ID = os.environ.get('META_PIXEL_ID', '1026674099793917').strip()
 EMAIL = 'magnetixfurniture@gmail.com'
 IG = 'https://www.instagram.com/magnetix.am/'
 FB = 'https://www.facebook.com/magnetix.am'
@@ -255,7 +257,18 @@ def card(t, lang, it):
             f'{alt}<span class="badges">{badges(t, it)}</span></div>'
             f'<div class="card-body"><h3>{e(it["title"])}</h3><p class="price">{price}</p></div></a>')
 
-def page(lang, path, title, desc, body, active='', og_img='/og.jpg'):
+def pixel_code(view=None):
+    if not META_PIXEL_ID: return ''
+    ev = ''
+    if view:
+        ev = ("fbq('track','ViewContent',{content_ids:['%s'],content_name:%s,content_type:'product',value:%d,currency:'AMD'});"
+              % (view['slug'], json.dumps(view['title']), view['price'] or 0))
+    return f'''
+<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','{META_PIXEL_ID}');fbq('track','PageView');{ev}</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>'''
+
+def page(lang, path, title, desc, body, active='', og_img='/og.jpg', view=None):
     t = T[lang]
     alts = ''.join(f'<link rel="alternate" hreflang="{T[l]["htmllang"]}" href="{SITE}{url(l, path)}">' for l in LANGS)
     nav = ''.join(f'<a href="{url(lang, p)}"{" aria-current=page" if active == k else ""}>{e(t[k])}</a>'
@@ -276,9 +289,9 @@ def page(lang, path, title, desc, body, active='', og_img='/og.jpg'):
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">{pixel_code(view)}
 </head>
-<body class="lang-{lang}">
+<body class="lang-{lang}"{f' data-chair="{view["slug"]}"' if view else ""}>
 <header class="top">
  <div class="wrap top-in">
   <a class="logo" href="{url(lang)}"><img src="/logo-light.png" alt="Magnetix Furniture" width="178" height="60"></a>
@@ -419,7 +432,7 @@ def chair(lang, it):
 {f'<section class="sec alt"><div class="wrap"><h2>{e(t["similar"])}</h2><div class="grid">' + ''.join(card(t, lang, s) for s in simi) + '</div></div></section>' if simi else ''}'''
     ttl = f'{it["title"]} · {price} · Magnetix Furniture'
     d = (it['desc'] if lang == 'hy' and it['desc'] else f'{it["title"]}: {price}. {t["desc"]}')[:300]
-    write(url(lang, f'chair/{it["slug"]}/'), page(lang, f'chair/{it["slug"]}/', ttl, d, body, 'nav_cat', og_img=f'/img/{it["slug"]}/{it["photos"][0]}'))
+    write(url(lang, f'chair/{it["slug"]}/'), page(lang, f'chair/{it["slug"]}/', ttl, d, body, 'nav_cat', og_img=f'/img/{it["slug"]}/{it["photos"][0]}', view=it))
 
 def b2b(lang):
     t = T[lang]
