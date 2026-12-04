@@ -324,8 +324,8 @@
   "name": "6615A",
   "slug": "6615a",
   "price": 75000,
-  "stock": 2,
-  "sold": false,
+  "stock": 0,
+  "sold": true,
   "sheet": "6615A",
   "hidden": false,
   "photos": [
