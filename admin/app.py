@@ -10,7 +10,7 @@ Environment:
   GITHUB_REPO      owner/name, default panosyan/magnetix-website
   GITHUB_BRANCH    default main
   SHEET_CSV        published CSV link of the Magnetix Google Sheet (optional)
-  SITE_URL         public site, default https://magnetix.onrender.com
+  SITE_URL         public site, default https://magnetix.am
   LOCAL_REPO       for testing: use this folder instead of GitHub (no token needed)
 """
 import base64, csv, hmac, io, json, os, re, secrets, threading, time
@@ -22,7 +22,7 @@ from PIL import Image, ImageOps
 
 ITEMS = 'assets/items.json'
 IMG = 'public/img'
-SITE = os.environ.get('SITE_URL', 'https://magnetix.onrender.com').rstrip('/')
+SITE = os.environ.get('SITE_URL', 'https://magnetix.am').rstrip('/')
 SHEET_CSV = os.environ.get('SHEET_CSV', '')
 BADGES = [('new', 'New arrival'), ('sale', 'On sale'), ('hot', 'Hot item')]
 W, H = 960, 1200
@@ -395,7 +395,7 @@ label{display:block;font-weight:600;margin:10px 0 4px}.chk{display:flex;gap:8px;
 .stat b{font-size:26px;line-height:1}.stat.on{outline:3px solid var(--gold)}
 .cover{outline:3px solid var(--gold)}.muted{color:#666;font-size:13px}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 </style></head><body>
-{% if session.ok %}<header><b>MAGNETIX · admin</b><nav><a href="/">All chairs</a><a href="/new">+ Add chair</a><a href="{{ site if site is defined else 'https://magnetix.onrender.com' }}" target="_blank">Open website ↗</a><a href="/logout">Log out</a></nav></header>{% endif %}
+{% if session.ok %}<header><b>MAGNETIX · admin</b><nav><a href="/">All chairs</a><a href="/new">+ Add chair</a><a href="{{ site if site is defined else 'https://magnetix.am' }}" target="_blank">Open website ↗</a><a href="/logout">Log out</a></nav></header>{% endif %}
 <main>{% with m = get_flashed_messages() %}{% for x in m %}<div class="flash">{{ x }}</div>{% endfor %}{% endwith %}
 {% if err %}<div class="flash">{{ err }}</div>{% endif %}
 {{ content }}</main></body></html>'''
