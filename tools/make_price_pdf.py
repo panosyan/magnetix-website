@@ -6,11 +6,12 @@ from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-R='/home/user/magnetix-website/'
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','')
 pdfmetrics.registerFont(TTFont('DV','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
 pdfmetrics.registerFont(TTFont('DVB','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
 GOLD=colors.HexColor('#B8913A')
 d=[x for x in json.load(open(R+'assets/items.json')) if not x['hidden']]
+for x in d: x['sold']=x['sold'] or x['stock']==0  # same rule as the website
 d=[x for x in d if not x['sold']]+[x for x in d if x['sold']]
 today=datetime.date.today().strftime('%d.%m.%Y')
 h=ParagraphStyle('h',fontName='DVB',fontSize=17,textColor=GOLD,leading=21)
